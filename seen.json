@@ -5,5 +5,25 @@
   "https://rnscinemas.com/ar/movie/hadoota",
   "https://rnscinemas.com/ar/movie/leila-bazet-khales",
   "https://rnscinemas.com/ar/movie/wala-kan-ala-el-bal"
+ ],
+ "Scene فيستيفال": [
+  "https://scenecinemas.com/english/cfc/movie-details/avengers-doomsday-infinity-vision-sx-4dx.html",
+  "https://scenecinemas.com/english/cfc/movie-details/bury-the-devil.html",
+  "https://scenecinemas.com/english/cfc/movie-details/dune-part-three.html",
+  "https://scenecinemas.com/english/cfc/movie-details/ebenezer.html",
+  "https://scenecinemas.com/english/cfc/movie-details/focker-in-law.html",
+  "https://scenecinemas.com/english/cfc/movie-details/hadoota-arabic.html",
+  "https://scenecinemas.com/english/cfc/movie-details/jumanji-open-world.html",
+  "https://scenecinemas.com/english/cfc/movie-details/matloub-aelyan.html",
+  "https://scenecinemas.com/english/cfc/movie-details/the-hunger-games-sunrise-on-the-reaping.html",
+  "https://scenecinemas.com/english/cfc/movie-details/wala-kan-ala-albal.html"
+ ],
+ "Scene District 5 (IMAX)": [
+  "https://scenecinemas.com/english/d5/movie-details/avengers-doomsday-infinity-vision-sx-4dx.html",
+  "https://scenecinemas.com/english/d5/movie-details/dune-part-three.html",
+  "https://scenecinemas.com/english/d5/movie-details/hadoota-arabic.html",
+  "https://scenecinemas.com/english/d5/movie-details/jumanji-open-world.html",
+  "https://scenecinemas.com/english/d5/movie-details/matloub-aelyan.html",
+  "https://scenecinemas.com/english/d5/movie-details/the-hunger-games-sunrise-on-the-reaping.html"
  ]
 }
