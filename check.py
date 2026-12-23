@@ -2,8 +2,11 @@ import json, os, re, sys
 from urllib.parse import urljoin
 import requests
 
+MOVIE = r'[^"]*movie-details/[\w-]+\.html'
 SITES = {
     "RNS الزقازيق": ("https://rnscinemas.com/ar/cinemas/al-masrya-plaza-agazig", r"/ar/movie/[\w-]+"),
+    "Scene فيستيفال": ("https://scenecinemas.com/english/cfc", MOVIE),
+    "Scene District 5 (IMAX)": ("https://scenecinemas.com/english/d5", MOVIE),
 }
 TOKEN = os.environ["BOT_TOKEN"]
 CHAT_ID = os.environ["CHAT_ID"]
@@ -17,7 +20,7 @@ def send(text):
 
 
 def title(link):
-    return link.rsplit("/", 1)[-1].replace("-", " ")
+    return link.rsplit("/", 1)[-1].replace(".html", "").replace("-", " ")
 
 
 try:
@@ -31,7 +34,7 @@ for name, (url, pattern) in SITES.items():
     try:
         r = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=30)
         r.raise_for_status()
-        links = {urljoin(url, m) for m in re.findall(r'href="(?:https?://[^/"]+)?(' + pattern + ")", r.text)}
+        links = {urljoin(r.url, m) for m in re.findall(r'href="(?:https?://[^/"]+)?(' + pattern + ")", r.text)}
         if not links:
             raise ValueError("no movies found")
     except Exception as e:
