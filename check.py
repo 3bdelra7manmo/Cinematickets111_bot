@@ -4,7 +4,7 @@ import requests
 
 SITES = {
     "RNS الزقازيق": ("https://rnscinemas.com/ar/cinemas/al-masrya-plaza-agazig", r"/ar/movie/[\w-]+"),
-    "VOX ألماظة": ("https://egy.voxcinemas.com/showtimes/city-centre-almaza", r"/movies/[\w-]+"),
+    
 }
 TOKEN = os.environ["BOT_TOKEN"]
 CHAT_ID = os.environ["CHAT_ID"]
