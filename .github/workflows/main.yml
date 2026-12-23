@@ -1,0 +1,26 @@
+name: cinema-bot
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: cinema-bot
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests
+      - run: python check.py
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+      - name: save seen movies
+        if: always()
+        run: |
+          [ -f seen.json ] || exit 0
+          git config user.name bot
+          git config user.email bot@users.noreply.github.com
+          git add seen.json
+          git diff --cached --quiet || (git commit -m "update seen" && git push)
