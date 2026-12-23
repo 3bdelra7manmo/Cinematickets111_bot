@@ -4,7 +4,6 @@ import requests
 
 SITES = {
     "RNS الزقازيق": ("https://rnscinemas.com/ar/cinemas/al-masrya-plaza-agazig", r"/ar/movie/[\w-]+"),
-    
 }
 TOKEN = os.environ["BOT_TOKEN"]
 CHAT_ID = os.environ["CHAT_ID"]
@@ -15,6 +14,10 @@ def send(text):
                       data={"chat_id": CHAT_ID, "text": text}, timeout=30)
     if not r.ok:
         sys.exit(f"Telegram error: {r.status_code} {r.text}")
+
+
+def title(link):
+    return link.rsplit("/", 1)[-1].replace("-", " ")
 
 
 try:
@@ -38,11 +41,11 @@ for name, (url, pattern) in SITES.items():
 
     old = set(seen.get(name, []))
     if name not in seen:
-        send(f"✅ بدأت أراقب {name}، فيه {len(links)} فيلم دلوقتي.")
+        movies = "\n\n".join(f"🎬 {title(x)}\n{x}" for x in sorted(links))
+        send(f"✅ أفلام {name} دلوقتي:\n\n{movies}\n\n🎟️ الحجز:\n{url}")
     else:
         for link in sorted(links - old):
-            title = link.rsplit("/", 1)[-1].replace("-", " ")
-            send(f"🎬 فيلم جديد في {name}: {title}\n{link}")
+            send(f"🆕 فيلم جديد في {name}: {title(link)}\n{link}\n\n🎟️ الحجز:\n{url}")
     seen[name] = sorted(old | links)
 
 with open("seen.json", "w", encoding="utf-8") as f:
